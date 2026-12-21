@@ -32,6 +32,8 @@ import {
   SlidersHorizontal,
   Sun,
   Target,
+  Volume2,
+  VolumeX,
   X,
   Zap,
   StepForward,
@@ -42,6 +44,7 @@ import type { Activation, Dataset, Loss } from './engine'
 import { inputNames, paramName } from './format'
 import { phases } from './simulation'
 import type { Sim, Mode } from './simulation'
+import type { useSoundtrack } from './useSoundtrack'
 
 export function IconButton({
   label,
@@ -199,14 +202,16 @@ function Counter({
     </div>
   )
 }
-type Menu = 'mode' | 'train' | 'display' | 'help' | null
+type Menu = 'mode' | 'train' | 'sound' | null
 export function Header({
   sim,
+  sound,
   light,
   toggleTheme,
   openHelp,
 }: {
   sim: Sim
+  sound: ReturnType<typeof useSoundtrack>
   light: boolean
   toggleTheme: () => void
   openHelp: () => void
@@ -214,8 +219,11 @@ export function Header({
   const { run, dispatch, epochs, setEpochs, mode, setMode } = sim
   const [menu, setMenu] = useState<Menu>(null)
   useEffect(() => {
+    if (sound.failed) setMenu('sound')
+  }, [sound.failed])
+  useEffect(() => {
     function outside(e: Event) {
-      if (!(e.target as HTMLElement).closest('.popup-holder')) setMenu(null)
+      if (!(e.target as HTMLElement).closest('.app-header .popup-holder')) setMenu(null)
     }
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape') setMenu(null)
@@ -367,6 +375,66 @@ export function Header({
           )}
         </div>
         <span className="bar" />
+        <div
+          className="popup-holder sound-controls"
+          onKeyDown={(e) => {
+            if (e.key === ' ') e.stopPropagation()
+          }}
+        >
+          <button
+            className={'icon-button' + (sound.active ? ' active' : '')}
+            title={sound.active ? 'Mute soundtrack (M)' : 'Enable soundtrack (M)'}
+            aria-label={sound.active ? 'Mute soundtrack' : 'Enable soundtrack'}
+            aria-keyshortcuts="M"
+            onClick={sound.toggle}
+          >
+            {sound.active ? <Volume2 /> : <VolumeX />}
+          </button>
+          <button
+            className="icon-button sound-settings"
+            title="Sound settings"
+            aria-label="Sound settings"
+            aria-expanded={menu === 'sound'}
+            onClick={() => setMenu(menu === 'sound' ? null : 'sound')}
+          >
+            <ChevronDown />
+          </button>
+          {menu === 'sound' && (
+            <div className="popover sound-pop" role="group" aria-label="Sound settings">
+              <button role="switch" aria-checked={sound.active} onClick={sound.toggle}>
+                Background music <span className="toggle" />
+              </button>
+              <div className="sound-level">
+                <div className="flex items-center justify-between">
+                  Volume <output>{sound.volume}%</output>
+                </div>
+                <Range
+                  label="Sound volume"
+                  value={sound.volume}
+                  min={0}
+                  max={100}
+                  step={1}
+                  onValue={sound.setVolume}
+                />
+              </div>
+              <button role="switch" aria-checked={sound.cues} onClick={sound.toggleCues}>
+                Action cues <span className="toggle" />
+              </button>
+              <div className="sound-status" role="status">
+                {sound.failed ? (
+                  'Audio is unavailable in this browser.'
+                ) : sound.active ? (
+                  <>
+                    <Activity />
+                    {sound.scene}
+                  </>
+                ) : (
+                  'Press M to enable sound'
+                )}
+              </div>
+            </div>
+          )}
+        </div>
         <IconButton label={light ? 'Use dark theme' : 'Use light theme'} onClick={toggleTheme}>
           {light ? <Moon /> : <Sun />}
         </IconButton>
@@ -696,7 +764,7 @@ export function Modal({ sim, kind, close }: { sim: Sim; kind: 'help' | 'check'; 
             </p>
             <div className="keys">
               <kbd>Space</kbd> Play / pause <kbd>←</kbd>
-              <kbd>→</kbd> Step <kbd>R</kbd> Reset <kbd>F</kbd> Fullscreen
+              <kbd>→</kbd> Step <kbd>R</kbd> Reset <kbd>F</kbd> Fullscreen <kbd>M</kbd> Sound
             </div>
           </>
         ) : (

@@ -5,6 +5,7 @@ import '@fontsource-variable/jetbrains-mono/index.css'
 import 'katex/dist/katex.min.css'
 import './style.css'
 import { useSimulation } from './simulation'
+import { useSoundtrack } from './useSoundtrack'
 import { Config, Header, Modal, PhaseBar } from './Controls'
 import { Inspector } from './Inspector'
 import { Dashboard } from './Dashboard'
@@ -12,6 +13,7 @@ import { Diagram } from './Diagram'
 
 function App() {
   const sim = useSimulation()
+  const sound = useSoundtrack(sim)
   const [light, setLight] = useState(false)
   const [left, setLeft] = useState(window.innerWidth >= 1060)
   const [right, setRight] = useState(window.innerWidth >= 760)
@@ -67,6 +69,9 @@ function App() {
         case 'f':
           toggleFull()
           break
+        case 'm':
+          if (!e.repeat) sound.toggle()
+          break
         case 'escape':
           if (full) setFull(false)
           else {
@@ -93,6 +98,7 @@ function App() {
     >
       <Header
         sim={sim}
+        sound={sound}
         light={light}
         toggleTheme={() => setLight((v) => !v)}
         openHelp={() => showModal('help')}
