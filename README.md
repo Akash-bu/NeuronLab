@@ -1,5 +1,11 @@
 # NeuronLab
 
+![Stars](https://img.shields.io/github/stars/Akash-bu/NeuronLab?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/Akash-bu/NeuronLab?style=for-the-badge)
+![Downloads](https://img.shields.io/github/downloads/Akash-bu/NeuronLab/total?style=for-the-badge)
+![Issues](https://img.shields.io/github/issues/Akash-bu/NeuronLab?style=for-the-badge)
+![Last Commit](https://img.shields.io/github/last-commit/Akash-bu/NeuronLab?style=for-the-badge)
+
 An interactive neural network simulator built with React, TypeScript, Tailwind CSS, SVG, Framer Motion, KaTeX and Recharts. The entire model runs in the browser. The app uses locally bundled fonts and needs no backend, API keys or external datasets.
 
 ## Run locally
