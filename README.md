@@ -8,6 +8,27 @@
 
 An interactive neural network simulator built with React, TypeScript, Tailwind CSS, SVG, Framer Motion, KaTeX and Recharts. The entire model runs in the browser. The app uses locally bundled fonts and needs no backend, API keys or external datasets.
 
+[Open the interactive simulator](https://akash-bu.github.io/NeuronLab/)
+
+## Screenshots
+
+![NeuronLab at epoch 24 with the first hidden neuron selected, its activation curve, and live charts for loss, prediction, and gradients](docs/screenshots/overview.png)
+
+<details>
+<summary>Explore one training iteration, a single gradient path, and matrix mode</summary>
+
+Select any screenshot to view it at full size.
+
+| 1. Forward pass | 2. Loss calculation |
+| --- | --- |
+| [![The first input contributes −0.2293 to the running sum of a hidden neuron](docs/screenshots/forward-pass.png)](docs/screenshots/forward-pass.png) | [![Binary cross-entropy compares a prediction of 0.4437 with a target of 1](docs/screenshots/loss.png)](docs/screenshots/loss.png) |
+| **3. Backpropagation** | **4. Parameter update** |
+| [![Orange connections show how gradients from downstream neurons add up](docs/screenshots/backpropagation.png)](docs/screenshots/backpropagation.png) | [![The inspector applies gradient descent to the first hidden neuron's bias](docs/screenshots/parameter-update.png)](docs/screenshots/parameter-update.png) |
+| **Trace a gradient path** | **Inspect the weight matrix** |
+| [![A highlighted path connects the output to input x through both hidden layers](docs/screenshots/gradient-path.png)](docs/screenshots/gradient-path.png) | [![Matrix mode highlights the weight row and bias for the selected neuron](docs/screenshots/matrix-mode.png)](docs/screenshots/matrix-mode.png) |
+
+</details>
+
 ## Run locally
 
 Use Node.js 22.12+ or 24 and npm. The development server defaults to http://localhost:5173.
