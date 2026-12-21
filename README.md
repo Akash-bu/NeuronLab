@@ -25,6 +25,12 @@ npm run dev
 | `npm run preview` | Serve the production build locally |
 | `npm run format` | Format source files, tests and configuration |
 
+## GitHub Pages
+
+The [NeuronLab simulator](https://akash-bu.github.io/NeuronLab/) is built for the `/NeuronLab/` project path. In **Settings → Pages**, select **GitHub Actions** as the publishing source. Each push to `main` runs the tests and builds the app before deploying `dist/`. You can also run the deployment manually from the **Actions** tab.
+
+To preview the Pages build locally, run `npm run build -- --base=/NeuronLab/` followed by `npm run preview -- --base=/NeuronLab/`.
+
 ## First experiment
 
 1. The opening view is paused after 24 real gradient descent updates from a seeded 3 → 4 → 3 → 1 network. Reset returns to epoch zero.

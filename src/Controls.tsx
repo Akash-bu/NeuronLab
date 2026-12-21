@@ -236,7 +236,7 @@ export function Header({
   return (
     <header className="app-header">
       <div className="brand">
-        <img src="/mark.svg" alt="" width="31" height="31" />
+        <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" width="31" height="31" />
         <span>
           Neuron<span>Lab</span>
         </span>
